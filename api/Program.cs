@@ -11,9 +11,13 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 
-var app = builder.Build();
-var connectionString = builder.Configuration.getConnectionString("bookshopDB");
 
+var connectionString = builder.Configuration.GetConnectionString("bookshopDB");
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseMySQL(connectionString!));
+
+
+var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
