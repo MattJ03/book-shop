@@ -10,5 +10,4 @@ public class User
 
     public string PasswordHash {get; set;} = string.Empty;
 
-
 }
