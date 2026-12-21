@@ -47,7 +47,9 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
 
         return StatusCode(201, new {message = "User created"});
 
-
     }
+
+    [HttpPost("login")]
+    public async Task<IActionResult> Login() 
 
 }
