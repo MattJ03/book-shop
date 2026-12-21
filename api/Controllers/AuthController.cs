@@ -10,6 +10,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Metadata.Ecma335;
 using System.Security.Claims;
+using Microsoft.Win32.SafeHandles;
+using System.IdentityModel.Tokens.Jwt;
+
 
 namespace BookShop.Api.Controllers; 
 
@@ -68,10 +71,13 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
         {
             return Unauthorized(new {message = "invalid credentials"});
         }
+
+        var token = GenerateJwtToken(dto.Email);
+        return Ok(AccessToken = new JwtSecurityTokenHandler().WriteToken(token));
     } 
 
 
-    private JwtSecurityToken generateJwtToken(String userName)
+    private JwtSecurityToken GenerateJwtToken(String userName)
     {
         var claims = new List<Claim> {
 
