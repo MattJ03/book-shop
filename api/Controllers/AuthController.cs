@@ -8,6 +8,8 @@ using System.ComponentModel;
 using BookShop.Api.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
+using System.Security.Claims;
 
 namespace BookShop.Api.Controllers; 
 
@@ -50,6 +52,43 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login() 
+    public async Task <IActionResult> Login(LoginUserDto dto)
+    {
+        var email = dto.Email.Trim().ToLower();
+
+      var user = _db.Users.FindOrDefaultAsync(u => u.Email == email); 
+      if(user is null)
+        {
+            return Unauthorized(new {message = "invalid credentials"});
+        }
+
+        var verifiedPassword = _hasher.VerifyHashedPassword(user, user.Password, dto.Password);
+
+        if(verifiedPassword == false)
+        {
+            return Unauthorized(new {message = "invalid credentials"});
+        }
+    } 
+
+
+    private JwtSecurityToken generateJwtToken(String userName)
+    {
+        var claims = new List<Claim> {
+
+        new Claim(ClaimTypes.Name, userName),
+        
+        };
+
+        var token = new JwtSecurityToken(
+            issuer: _configuration["JwtSettings:Issuer"],
+            audience: _configuration["JwtSettings:Audience"],
+            claims: claims,
+            expires: DateTime.UtcNow.AddHours(4),
+             signingCredentials: new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JwtSettings:SecretKey"])),
+                SecurityAlgorithms.HmacSha256)
+        );
+
+        return token;
+    }
 
 }
