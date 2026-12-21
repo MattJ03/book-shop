@@ -3,7 +3,7 @@ using System.Data.Common;
 
 namespace BookShop.Api.Models;
 
-public class UserDto
+public class RegisterUserDto
 {
     public String Name {get; set;}
     public String Email {get; set;}
