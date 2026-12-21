@@ -1,11 +1,13 @@
+import { createRouter, createWebHistory } from "vue-router";
 import Register from "../screens/Register.vue";
-import { createWebHistory } from "vue-router";
 
 const routes = [
     { path: '/register', component: Register, name: 'register' },
 ];
 
-export const router = {
+ const router = createRouter({
+     history: createWebHistory(),
     routes,
-    createWebHistory,
-};
+});
+
+export default router;
