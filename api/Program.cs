@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
+var myAllowSpecficOrigins = "myAllowSpecificOrigins";
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -32,7 +32,16 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-
+builder.Services.AddCors(options => 
+           options.AddPolicy(name: myAllowSpecficOrigins,
+           policy =>
+           {
+               policy.WithOrigins("http://localhost:5173")
+               .AllowAnyHeader()
+               .AllowAnyMethod();
+           }
+           )
+           );
 
 var connectionString = builder.Configuration.GetConnectionString("bookshopDB");
 
@@ -45,7 +54,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
+app.UseCors(myAllowSpecficOrigins);
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
