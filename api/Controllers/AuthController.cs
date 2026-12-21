@@ -9,9 +9,10 @@ using BookShop.Api.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection.Metadata.Ecma335;
-using System.Security.Claims;
-using Microsoft.Win32.SafeHandles;
 using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 
 namespace BookShop.Api.Controllers; 
@@ -22,11 +23,14 @@ public class AuthController : ControllerBase
 {
     private readonly AppDbContext _db;
     private readonly IPasswordHasher<User> _hasher;
+    private readonly IConfiguration _configuration;
 
-    public AuthController(AppDbContext db, IPasswordHasher<User> hasher)
+    public AuthController(AppDbContext db, IPasswordHasher<User> hasher, IConfiguration configuration)
     {
         _db = db;
         _hasher = hasher;
+        _configuration = configuration;
+        
     }
 
 [HttpPost("register")]
@@ -59,21 +63,21 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
     {
         var email = dto.Email.Trim().ToLower();
 
-      var user = _db.Users.FindOrDefaultAsync(u => u.Email == email); 
+      var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == email); 
       if(user is null)
         {
             return Unauthorized(new {message = "invalid credentials"});
         }
 
-        var verifiedPassword = _hasher.VerifyHashedPassword(user, user.Password, dto.Password);
+        var verifiedPassword = _hasher.VerifyHashedPassword(user, user.PasswordHash, dto.Password);
 
-        if(verifiedPassword == false)
+        if(verifiedPassword == PasswordVerificationResult.Failed)
         {
             return Unauthorized(new {message = "invalid credentials"});
         }
 
         var token = GenerateJwtToken(dto.Email);
-        return Ok(AccessToken = new JwtSecurityTokenHandler().WriteToken(token));
+        return Ok(new {AccessToken = new JwtSecurityTokenHandler().WriteToken(token)});
     } 
 
 
