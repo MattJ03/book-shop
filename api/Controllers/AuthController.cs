@@ -7,6 +7,7 @@ using System.Data;
 using System.ComponentModel;
 using BookShop.Api.Data;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookShop.Api.Controllers; 
 
@@ -14,8 +15,8 @@ namespace BookShop.Api.Controllers;
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
-    private readonly AppContextDb _db;
-    private readonly IPasswordHasher _hasher;
+    private readonly AppDbContext _db;
+    private readonly IPasswordHasher<User> _hasher;
 
     public AuthController(AppDbContext db, IPasswordHasher<User> hasher)
     {
@@ -24,13 +25,13 @@ public class AuthController : ControllerBase
     }
 
 [HttpPost("register")]
-public async IActionResult Register(RegisterUserDto dto)
+public async Task <IActionResult> Register(RegisterUserDto dto)
     {
         var email = dto.Email.Trim().ToLower();
 
         if(await _db.Users.AnyAsync(u => u.Email == email))
         {
-            return Conflict(new ("Email already being used"));
+            return Conflict(new {message = "Email already being used"});
         }
 
         var user = new User{
