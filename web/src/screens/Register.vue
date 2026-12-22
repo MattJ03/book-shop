@@ -4,8 +4,14 @@
         <h2 class="register-title">Register Account</h2>
         <div class="user-details">
             <div class="field">
-                <span class="register-field">Email</span>
+                <span class="register-field">Full name</span>
+                <input type="text" class="email-input"/>
             </div>
+            <div class="field">
+                <span class="register-field">Email</span>
+                <input type="email" class="email-input"/>
+            </div>
+            
         </div>
 
     </div>
@@ -26,8 +32,9 @@ import { ref, reactive, computed } from 'vue';
     display: flex;
     flex-direction: column;
     margin: auto;
-    width: 50%;
-    background-color: #23293A;
+    width: 45%;
+    background-color: #8F7258;
+    border-radius: 10px;
 }
 .register-title {
     margin-left: auto;
@@ -36,13 +43,23 @@ import { ref, reactive, computed } from 'vue';
 }
 .user-details {
     display: flex;
+    width: 45%;
+    gap: 35px;
     flex-direction: column;
     margin-left: 18px;
     margin-top: 60px;
+    color: #ffffff;
+    font-size: 20px;
 }
 .field {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
+.email-input {
+    border: 1px solid #ffffff;
+    height: 40px;
+    border-radius: 10px;
+    padding-left: 12px;
+    }
 </style>
