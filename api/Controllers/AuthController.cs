@@ -54,7 +54,7 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
         _db.Users.Add(user);
         await _db.SaveChangesAsync();
 
-        return StatusCode(201, new {message = "User created"});
+        return StatusCode(201, new {message = "User created", user = new  { user.Id, user.Name, user.Age, user.Email }});
 
     }
 
