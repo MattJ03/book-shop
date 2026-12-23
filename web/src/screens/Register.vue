@@ -6,25 +6,30 @@
             <div class="field">
                 <span class="register-field">Full name</span>
                 <input type="text" class="email-input" v-model="formDetails.name"/>
+                <span class="error-text" v-if="errors.name"> {{ errors.name }}</span>
             </div>
             <div class="field">
                 <span class="register-field">Email</span>
                 <input type="email" class="email-input" v-model="formDetails.email"/>
+                <span class="error-text" v-if="errors.email"> {{  errors.email }}</span>
             </div>
             <div class="field">
                 <span class="register-field">Age</span>
                 <select class="age-dropdown" v-model="formDetails.age">
                     <option v-for="age in allAges"> {{ age }}</option>
+                    <span class="error-text" v-if="errors.age"> {{ errors.age }}</span>
                 </select>
             </div>
             <div class="passwords-row">
                 <div class="field">
                     <span class="register-field">Password</span>
                     <input class="password-value" type="password" v-model="formDetails.password"/>
+                    <span class="error-text" v-if="errors.password"> {{ errors.password }}</span>
                 </div>
                 <div class="hidden-password-field" v-if="formDetails.password">
                     <span class="register-field">Confirm password</span>
                     <input type="password" class="password-value" v-model="passwordConfirmation"/>
+                    <span class="error-text" v-if="error-text"> {{ errors.passwordConfirmation }}</span>
                 </div>
             </div>
         </div>
@@ -38,8 +43,10 @@
 </template>
 <script setup>
 import { ref, reactive, computed } from 'vue';
+import { useAuthStore } from '../stores/AuthStore';
 
 
+const authStore = useAuthStore();
 const allAges = ref(Array.from({ length: 121 }, (_, i) => i));
 
 const formDetails = reactive({
@@ -164,5 +171,8 @@ function vaidation() {
 .register-btn:hover {
     background-color: #a9a9a9;
     cursor: pointer;
+}
+.error.text {
+    color: #ff0000;
 }
 </style>

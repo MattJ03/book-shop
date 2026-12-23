@@ -1,22 +1,29 @@
 import { ref, reactive, computed } from 'vue';
 import { defineStore } from 'pinia';
+import api from '../axios';
 
 export const useAuthStore = defineStore('users', () =>  {
     const loading = ref(false);
     const error = ref(null);
     const user = ref(null);
 
-    async function registerUser() {
+    async function registerUser(payload) {
          loading.value = true;
          try {
-            
+            const res = await api.post('register', payload);
+            user.value = res.data.user;
+         } catch(err) {
+            error.value = err.response?.data?.message || 'failed to register user';
+         } finally {
+            loading.value = false;
          }
     }
   
     return {
     loading,
     error,
-    user
-    }
+    user,
+    registerUser,
+    };
   
 });
