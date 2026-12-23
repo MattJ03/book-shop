@@ -49,6 +49,29 @@ const formDetails = reactive({
     password: null,
 });
 const passwordConfirmation = ref(null);
+const errors = reactive({
+    name: '',
+    email: '',
+    age: '',
+    password: '',
+    passwordConfirmation: ''
+});
+
+
+function vaidation() {
+    let valid = true;
+    errors.name = formDetails.name ? '' : 'please enter a name';
+    errors.email = formDetails.email ? '' : 'please enter an email';
+    errors.age = formDetails.age ? '' : 'please enter a age';
+    errors.password = formDetails.password ? '' : 'please enter a password';
+    errors.passwordConfirmation = formDetails.passwordConfirmation ? '' : 'please enter a password confirmation';
+
+    if(!formDetails.name || formDetails.age || formDetails.email || formDetails.password || formDetails.passwordConfirmation) {
+        valid = false;
+    }
+
+    return valid;
+}
 </script>
 <style scoped>
 .container {
