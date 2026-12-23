@@ -1,6 +1,6 @@
 <template>
 <div class="container">
-    <div class="register-card">
+    <form class="register-card">
         <h2 class="register-title">Register Account</h2>
         <div class="user-details">
             <div class="field">
@@ -32,7 +32,7 @@
             <button class="register-btn">Register</button>
         </div>
 
-    </div>
+    </form>
 
 </div>
 </template>
