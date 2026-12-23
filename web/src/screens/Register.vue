@@ -5,28 +5,31 @@
         <div class="user-details">
             <div class="field">
                 <span class="register-field">Full name</span>
-                <input type="text" class="email-input"/>
+                <input type="text" class="email-input" v-model="formDetails.name"/>
             </div>
             <div class="field">
                 <span class="register-field">Email</span>
-                <input type="email" class="email-input"/>
+                <input type="email" class="email-input" v-model="formDetails.email"/>
             </div>
             <div class="field">
                 <span class="register-field">Age</span>
-                <select class="age-dropdown">
+                <select class="age-dropdown" v-model="formDetails.age">
                     <option v-for="age in allAges"> {{ age }}</option>
                 </select>
             </div>
             <div class="passwords-row">
                 <div class="field">
                     <span class="register-field">Password</span>
-                    <input class="password-value" type="password"/>
+                    <input class="password-value" type="password" v-model="formDetails.password"/>
                 </div>
-                <div class="hidden-password-field">
+                <div class="hidden-password-field" v-if="formDetails.password">
                     <span class="register-field">Confirm password</span>
-                    <input type="password" class="password-value"/>
+                    <input type="password" class="password-value" v-model="passwordConfirmation"/>
                 </div>
             </div>
+        </div>
+        <div class="buttons-wrapper">
+            <button class="register-btn">Register</button>
         </div>
 
     </div>
@@ -38,6 +41,14 @@ import { ref, reactive, computed } from 'vue';
 
 
 const allAges = ref(Array.from({ length: 121 }, (_, i) => i));
+
+const formDetails = reactive({
+    name: '',
+    email: '',
+    age: null,
+    password: null,
+});
+const passwordConfirmation = ref(null);
 </script>
 <style scoped>
 .container {
@@ -53,6 +64,7 @@ const allAges = ref(Array.from({ length: 121 }, (_, i) => i));
     width: 40%;
     background-color: #8F7258;
     border-radius: 10px;
+    padding-bottom: 20px;
 }
 .register-title {
     margin-left: auto;
@@ -93,7 +105,7 @@ const allAges = ref(Array.from({ length: 121 }, (_, i) => i));
   flex-direction: row;
   gap: 20px;
   align-items: stretch;
-  width: 80%;
+ width: fit-content;
 }
 
 .passwords-row .field,
@@ -109,5 +121,25 @@ const allAges = ref(Array.from({ length: 121 }, (_, i) => i));
   width: 100%;
   padding-left: 12px;
   box-sizing: border-box;
+}
+.buttons-wrapper {
+    display: flex;
+    justify-content: right;
+    width: 100%;
+    margin-top: 40px;
+    padding-right: 18px;
+}
+.register-btn {
+    background-color: #ffffff;
+    border-radius: 12px;
+    height: 45px;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: none;
+     margin-right: 12px;
+}
+.register-btn:hover {
+    background-color: #a9a9a9;
+    cursor: pointer;
 }
 </style>
