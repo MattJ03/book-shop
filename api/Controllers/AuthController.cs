@@ -58,7 +58,7 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
 
     }
 
-    [HttpPost("login")]
+    [HttpPost("api/login")]
     public async Task <IActionResult> Login(LoginUserDto dto)
     {
         var email = dto.Email.Trim().ToLower();
@@ -77,7 +77,7 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
         }
 
         var token = GenerateJwtToken(dto.Email);
-        return Ok(new {AccessToken = new JwtSecurityTokenHandler().WriteToken(token)});
+        return Ok(new {AccessToken = new JwtSecurityTokenHandler().WriteToken(token), user = new { user.Id, user.Name, user.Age, user.Email}});
     } 
 
 
