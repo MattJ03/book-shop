@@ -18,12 +18,25 @@ export const useAuthStore = defineStore('users', () =>  {
             loading.value = false;
          }
     }
+
+    async function loginUser(payload) {
+        loading.value = true;
+        try {
+            const res = await api.post('login', payload);
+            user.value = res.data.user;
+        } catch(err) {
+            error.value = err.response?.data?.message || 'failed to login user';
+        } finally {
+            loading.value = false;
+        }
+    }
   
     return {
     loading,
     error,
     user,
     registerUser,
+    loginUser,
     };
   
 });
