@@ -58,7 +58,7 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
 
     }
 
-    [HttpPost("api/login")]
+    [HttpPost("/api/login")]
     public async Task <IActionResult> Login(LoginUserDto dto)
     {
         var email = dto.Email.Trim().ToLower();
