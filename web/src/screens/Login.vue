@@ -5,15 +5,15 @@
             <div class="user-details">
                 <div class="field">
                     <span class="field-title">Email</span>
-                    <input type="email" class="email-input"
+                    <input type="email" v-model="formDetails.email" class="email-input"
                 </div>
                 <div class="field">
                     <span class="field-title">Password</span>
-                    <input type="password" class="email-input"/>
+                    <input type="password" v-model="formDetails.password" class="email-input"/>
                 </div>
                 <div class="buttons-wrapper">
                     <button class="login-btn">Login</button>
-                    <button class="create-account-btn">Create account</button>
+                    <button class="create-account-btn" @click="moveToRegister">Create account</button>
                 </div>
             </div>
         </form>
@@ -23,6 +23,9 @@
 <script setup>
 import { ref, reactive, computed } from 'vue';
 import { useAuthStore  } from '@/stores/AuthStore';
+import router from '../router/index';
+
+
 
 const loading = ref(false);
 const error = ref(null);
@@ -38,7 +41,7 @@ const errors = reactive({
 });
 
 function validate() {
-    let valid = false;
+    let valid = true;
 
     errors.email = formDetails.email ? '' : 'provide an email';
     errors.password = formDetails.password ? '' : 'password missing';
@@ -50,7 +53,7 @@ function validate() {
     return valid;
 }
 
-const login = async() => {
+const login = async () => {
     if(!validate()) {
         console.log('invalid');
         return;
@@ -58,6 +61,9 @@ const login = async() => {
     loading.value = true;
     try {
         await authStore.loginUser(formDetails);
+        await router.push({
+            name: 'home',
+        });
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to login user';
     } finally {
@@ -65,6 +71,17 @@ const login = async() => {
     }
 }
 
+const moveToRegister = async () => {
+    loading.value = true;
+    try {
+        await router.push({
+            name: 'register',
+        });
+    } catch (err) {
+        error.value;ue = err.response?.data?.message || 'failed to move to Register';
+    }
+    loading.value = false;
+};
 </script>
 <style scoped>
 .container {

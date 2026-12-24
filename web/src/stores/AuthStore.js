@@ -27,6 +27,7 @@ export const useAuthStore = defineStore('users', () =>  {
             user.value = res.data.user;
         } catch(err) {
             error.value = err.response?.data?.message || 'failed to login user';
+            throw err;
         } finally {
             loading.value = false;
         }
