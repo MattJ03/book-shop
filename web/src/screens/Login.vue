@@ -1,6 +1,6 @@
 <template>
     <div class="container">
-        <div class="login-card">
+        <form class="login-card">
             <h2 class="login-header">Login</h2>
             <div class="user-details">
                 <div class="field">
@@ -11,8 +11,12 @@
                     <span class="field-title">Password</span>
                     <input type="password" class="email-input"/>
                 </div>
+                <div class="buttons-wrapper">
+                    <button class="login-btn">Login</button>
+                    <button class="create-account-btn">Create account</button>
+                </div>
             </div>
-        </div>
+        </form>
     </div>
 
 </template>
@@ -24,8 +28,38 @@ const loading = ref(false);
 const error = ref(null);
 
 const authStore = useAuthStore();
+const formDetails = reactive({
+    email: '',
+    password: '',
+});
+const errors = reactive({
+    email: '',
+    password: '',
+});
 
+function validate() {
+    let valid = false;
 
+    errors.email = formDetails.email ? '' : 'provide an email';
+    errors.password = formDetails.password ? '' : 'password missing';
+
+    if(!formDetails.email || !formDetails.password) {
+        valid = false;
+    }
+
+    return valid;
+}
+
+const login = async() => {
+    loading.value = true;
+    try {
+        await authStore.loginUser(formDetails);
+    } catch(err) {
+        error.value = err.response?.data?.message || 'failed to login user';
+    } finally {
+        loading.value = false;
+    }
+}
 
 </script>
 <style scoped>
@@ -71,5 +105,45 @@ const authStore = useAuthStore();
     border-radius: 10px;
     width: 45%;
     padding-left: 12px;
+    }
+    .buttons-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+        margin-left: 12px;
+        gap: 12px;
+        margin-top: 40px;
+    }
+    .login-btn {
+    background-color: #ffffff;
+    border-radius: 12px;
+    height: 45px;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: none;
+    width: 35%;
+       font-weight: 600;
+     margin-right: 12px;
+    }
+    .login-btn:hover {
+        background-color: #a9a9a9;
+        cursor: pointer;
+    }
+    .create-account-btn {
+        background-color: #90D5FF;
+    border-radius: 12px;
+    height: 45px;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: none;
+    width: 35%;
+       font-weight: 600;
+     margin-right: 12px;
+    }
+    .create-account-btn:hover {
+        background-color: #4169E1;
+        cursor: pointer;
     }
 </style>
