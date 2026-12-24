@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Identity;
+using BookShop.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,12 +38,15 @@ builder.Services.AddCors(options =>
            options.AddPolicy(name: myAllowSpecficOrigins,
            policy =>
            {
-               policy.WithOrigins("http://localhost:5173")
+               policy.AllowAnyOrigin()
                .AllowAnyHeader()
                .AllowAnyMethod();
            }
            )
            );
+
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+
 
 var connectionString = builder.Configuration.GetConnectionString("bookshopDB");
 
@@ -54,13 +59,11 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-app.UseCors(myAllowSpecficOrigins);
-app.UseHttpsRedirection();
+
+app.UseCors(myAllowSpecficOrigins); 
 
 app.UseAuthorization();
 
 app.MapControllers();
-app.UseAuthorization();
-app.UseAuthorization();
 
 app.Run();

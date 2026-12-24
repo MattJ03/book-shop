@@ -1,6 +1,6 @@
 <template>
 <div class="container">
-    <form class="register-card">
+    <form class="register-card" @submit.prevent="registerUser">
         <h2 class="register-title">Register Account</h2>
         <div class="user-details">
             <div class="field">
@@ -46,6 +46,9 @@ import { ref, reactive, computed } from 'vue';
 import { useAuthStore } from '../stores/AuthStore';
 
 
+
+const loading = ref(false);
+const error = ref(null);
 const authStore = useAuthStore();
 const allAges = ref(Array.from({ length: 121 }, (_, i) => i));
 
@@ -78,6 +81,17 @@ function vaidation() {
     }
 
     return valid;
+}
+
+const registerUser = async () => {
+    loading.value = true;
+    try {
+        await authStore.registerUser(formDetails);
+    } catch(err) {
+        error.value = err.response?.data?.message || 'failed to register user';
+    } finally {
+        loading.value = false;
+    }
 }
 </script>
 <style scoped>

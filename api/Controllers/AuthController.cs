@@ -33,7 +33,7 @@ public class AuthController : ControllerBase
         
     }
 
-[HttpPost("register")]
+[HttpPost("/api/register")]
 public async Task <IActionResult> Register(RegisterUserDto dto)
     {
         var email = dto.Email.Trim().ToLower();
