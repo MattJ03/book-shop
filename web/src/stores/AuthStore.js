@@ -6,6 +6,7 @@ export const useAuthStore = defineStore('users', () =>  {
     const loading = ref(false);
     const error = ref(null);
     const user = ref(null);
+    const token = ref(localStorage.getItem('token'));
 
     async function registerUser(payload) {
          loading.value = true;

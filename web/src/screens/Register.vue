@@ -44,7 +44,7 @@
 <script setup>
 import { ref, reactive, computed } from 'vue';
 import { useAuthStore } from '../stores/AuthStore';
-
+import router from '../router/index';
 
 
 const loading = ref(false);
@@ -87,6 +87,9 @@ const registerUser = async () => {
     loading.value = true;
     try {
         await authStore.registerUser(formDetails);
+        await router.push({
+            name: 'login',
+        });
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to register user';
     } finally {

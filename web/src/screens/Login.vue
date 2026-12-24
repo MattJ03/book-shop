@@ -1,6 +1,6 @@
 <template>
     <div class="container">
-        <form class="login-card">
+        <form class="login-card" @submit.prevent="login">
             <h2 class="login-header">Login</h2>
             <div class="user-details">
                 <div class="field">
@@ -51,6 +51,10 @@ function validate() {
 }
 
 const login = async() => {
+    if(!validate) {
+        console.log('invalid');
+        return;
+    }
     loading.value = true;
     try {
         await authStore.loginUser(formDetails);
