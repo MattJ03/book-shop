@@ -51,7 +51,7 @@ function validate() {
 }
 
 const login = async() => {
-    if(!validate) {
+    if(!validate()) {
         console.log('invalid');
         return;
     }

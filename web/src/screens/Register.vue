@@ -68,7 +68,7 @@ const errors = reactive({
 });
 
 
-function vaidation() {
+function validation() {
     let valid = true;
     errors.name = formDetails.name ? '' : 'please enter a name';
     errors.email = formDetails.email ? '' : 'please enter an email';
@@ -76,7 +76,7 @@ function vaidation() {
     errors.password = formDetails.password ? '' : 'please enter a password';
     errors.passwordConfirmation = formDetails.passwordConfirmation ? '' : 'please enter a password confirmation';
 
-    if(!formDetails.name || formDetails.age || formDetails.email || formDetails.password || formDetails.passwordConfirmation) {
+    if(!formDetails.name || !formDetails.age || !formDetails.email || !formDetails.password || !passwordConfirmation.value) {
         valid = false;
     }
 
@@ -84,6 +84,10 @@ function vaidation() {
 }
 
 const registerUser = async () => {
+    if(!validation()) {
+        console.log('invalid registration');
+        return;
+    }
     loading.value = true;
     try {
         await authStore.registerUser(formDetails);
