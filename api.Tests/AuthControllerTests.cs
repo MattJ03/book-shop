@@ -6,12 +6,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using BookShop.Api.Data;
 using Microsoft.Extensions.Configuration;
+using System.Net.Http.Json;
+using System.Net;
 
 namespace api.Tests;
 
-public class AuthControllerTests
+public class AuthControllerTests : IClassFixture<ApiFactories>
 {
-    
+    private readonly ApiFactories _factory;
+    public AuthControllerTests(ApiFactories factory) => _factory = factory;
 
 private static AppDbContext CreateDb()
     {
@@ -60,6 +63,17 @@ private static AppDbContext CreateDb()
         [Fact]
         public async Task Register_Needs_Email()
     {
+        var client = _factory.CreateClient();
+
+        var userInfo = new RegisterUserDto
+        {
+            Name = "John",
+            Age = 35,
+            Password = "fakepassword"
+        };
+
+        var response = await client.PostAsJsonAsync("/api/register", userInfo);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         
 
     }
