@@ -18,10 +18,12 @@ public class BookController : ControllerBase
     {
         _db = db;
     }
+    [HttpGet]
     [AllowAnonymous]
-    public async Task <IActionResult> BooksIndex()
+    public async Task<IActionResult> BooksIndex()
     {
-        
+        var books = await _db.Books.Select(b =>  new {b.Id, b.Title, b.Author, b.Genre, b.TotalPages}).ToListAsync();
+        return Ok(new { message = "books found", books});
     }
 
 }
