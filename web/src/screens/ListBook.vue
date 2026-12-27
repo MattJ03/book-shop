@@ -1,7 +1,7 @@
 <template>
 <NavBar></NavBar>
 <div class="container">
-<form class="list-form">
+<form class="list-form" @submit.prevent="sendBookListing(formDetails)">
     <div class="img-wrapper">
         <img :src="book" class="book-img" alt="book"/>
         </div>
@@ -33,13 +33,29 @@
 import { ref, reactive, computed } from 'vue';
 import NavBar from '../components/NavBar.vue';
 import book from '../assets/book.png';
+import { useBookStore } from '../stores/BookStore.js';
 
+const loading = ref(false);
+const error = ref(null);
 const formDetails = reactive({
     title: '',
     author: '',
     genre: '',
     totalPages: null,
 });
+const bookStore = useBookStore();
+
+async function sendBookListing(form) {
+    loading.value = true;
+    try {
+        await bookStore.postBook(form);
+    } catch(err) {
+        error.value = err.response?.data?.message || 'failed to post book';
+    } finally {
+        loading.value = false;
+    }
+}
+
 </script>
 <style scoped>
 .container {

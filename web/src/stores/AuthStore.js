@@ -25,6 +25,8 @@ export const useAuthStore = defineStore('users', () =>  {
         try {
             const res = await api.post('login', payload);
             user.value = res.data.user;
+            token.value = res.data.accessToken;
+            localStorage.setItem('token', token.value);
         } catch(err) {
             error.value = err.response?.data?.message || 'failed to login user';
             throw err;

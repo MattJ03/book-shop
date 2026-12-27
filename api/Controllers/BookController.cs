@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using BookShop.Api.Models;
 using Microsoft.AspNetCore.Authorization;
 using BookShop.Api.Data;
+using System.Security.Claims;
 
 namespace BookShop.Api.Controllers;
 [ApiController]
@@ -34,12 +35,22 @@ public class BookController : ControllerBase
     [HttpPost("/api/storeBook")]
     public async Task<IActionResult> StoreBook(StoreBookDto dto) 
     {
+
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+        if(userIdClaim == null)
+        {
+            return Unauthorized(new {message = "unauthorized user"});
+        }
+            var userId = int.Parse(userIdClaim.Value);
+
+
         var book = new Book
         {
             Title = dto.Title,
             Author = dto.Author,
             Genre = dto.Genre,
-            TotalPages = dto.TotalPages
+            TotalPages = dto.TotalPages,
+            UserId = userId,
         };
 
         _db.Books.Add(book);

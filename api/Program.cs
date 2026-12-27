@@ -54,7 +54,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseMySQL(connecti
 
 
 var app = builder.Build();
-// Configure the HTTP request pipeline.
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
