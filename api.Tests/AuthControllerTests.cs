@@ -74,7 +74,6 @@ private static AppDbContext CreateDb()
 
         var response = await client.PostAsJsonAsync("/api/register", userInfo);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        
-
     }
+    
 }
