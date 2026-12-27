@@ -62,6 +62,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors(myAllowSpecficOrigins); 
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
