@@ -13,8 +13,9 @@ export const useBookStore = defineStore('books', () => {
     async function getAllBooks() {
         loading.value = true;
         try {
-            const res = await api.get('booksIndex');
+            const res = await api.get('BooksIndex');
             books.value = res.data.books;
+            console.log('number of books ', books.value.length);
         } catch(err) {
             error.value = err.response?.data?.message || 'failed to get books index';
         } finally {
