@@ -26,12 +26,41 @@ private static AppDbContext CreateDb()
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["Jwt:Key"] = "a-test-key-that-is-at-least-32-characters-long",
+                ["Jwt:Key"] = "d485ea26958c1f081aead106c845a5b7a4e6b2df24304e882a83b6883c31f6bd",
                 ["Jwt:Issuer"] = "test",
                 ["Jwt:Audience"] = "test",
             })
             .Build();
 
         return new AuthController(db, new PasswordHasher<User>(), config);
+    }
+
+    [Fact]
+    public async Task Register_New_User()
+    {
+        var db = CreateDb();
+        var controller = CreateController(db);
+        var dto = new RegisterUserDto
+        {
+            Name = "John",
+            Email = "john@gmail.com",
+            Age = 25,
+            Password = "fakepassword"
+        };
+
+        var result = await controller.Register(dto);
+
+          Assert.IsAssignableFrom<IActionResult>(result);
+        var user = await db.Users.SingleAsync();
+        Assert.Equal("john@gmail.com", user.Email);
+        Assert.NotEqual("fakepassword", user.PasswordHash);
+
+        }
+        
+        [Fact]
+        public async Task Register_Needs_Email()
+    {
+        
+
     }
 }
