@@ -23,11 +23,24 @@ export const useBookStore = defineStore('books', () => {
         }
     }
 
+    async function postBook(payload) {
+        loading.value = true;
+        try {
+            const res = await api.post('storeBook', payload);
+            book.value = res.data.book;
+        } catch(err) {
+            error.value = err.response?.data?.message || 'failed to store value';
+        } finally {
+            loading.value = false;
+        }
+    }
+
     return {
         loading,
         error,
         books,
         book,
-        getAllBooks
+        getAllBooks,
+        postBook,
     };
 });
