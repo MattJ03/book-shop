@@ -4,16 +4,42 @@
 <form class="list-form">
     <div class="img-wrapper">
         <img :src="book" class="book-img" alt="book"/>
-        <div class="form-details">
-
         </div>
-    </div>
+        <div class="form-details">
+            <div class="field">
+                <span class="listing-question">Title</span>
+                <input type="text" class="listing-input" v-model="formDetails.title"/>
+            </div>
+            <div class="field">
+                <span class="listing-question">Author</span>
+                <input type="text" class="listing-input" v-model="formDetails.author"/>
+            </div>
+            <div class="field">
+                <span class="listing-question">Genre</span>
+                <input type="text" class="listing-input" v-model="formDetails.genre"/>
+            </div>
+            <div class="field">
+                <span class="listing-question">Number of pages</span>
+                <input type="number" class="number-pages-input" v-model="formDetails.totalPages"/>
+            </div>
+        </div>
+        <div class="buttons-wrapper">
+            <button class="post-btn">Post</button>
+        </div>
 </form>
 </div>
 </template>
 <script setup>
+import { ref, reactive, computed } from 'vue';
 import NavBar from '../components/NavBar.vue';
 import book from '../assets/book.png';
+
+const formDetails = reactive({
+    title: '',
+    author: '',
+    genre: '',
+    totalPages: null,
+});
 </script>
 <style scoped>
 .container {
@@ -22,8 +48,9 @@ import book from '../assets/book.png';
 }
 .list-form {
     margin:auto;
-    width: 40%;
-    background-color: #0000ff;
+    width: 30%;
+    justify-content: center;
+    background-color: #8F7258;
     height: auto;
     margin-top: 120px;
     border-radius: 12px;
@@ -33,17 +60,74 @@ import book from '../assets/book.png';
     justify-content: center;
     overflow: hidden;
     width: 100%;
-    height: 120px;
+    height: 100px;
     
 }
 .book-img {
    object-fit: contain;
     height: 120px;
+    width: 100px;
+    border-radius: 60px;
 }
 .form-details {
     display: flex;
     flex-direction: column;
     margin-top: 50px;
     margin-left: 12px;
+    gap: 26px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 3px;
+}
+.listing-question {
+    font-size: 16px;
+    color: #ffffff;
+}
+.listing-input {
+    height: 45px;
+    border-radius: 10px;
+    width: 50%;
+    border: none;
+    padding-left: 8px;
+    font-size: 13px;
+}
+.listing-input:hover {
+    border: 1px solid #ff0000;
+}
+.listing-input:focus {
+    border: 1px solid #ff0000;
+}
+.number-pages-input {
+    height: 45px;
+    border-radius: 10px;
+    width: 15%;
+    border: none;
+    padding-left: 8px;
+    font-size: 13px;
+
+}
+.buttons-wrapper {
+    display: flex;
+    width: 100%;
+    margin-top: 40px;
+    margin-left: 12px;
+    padding-bottom: 28px;
+}
+.post-btn {
+    border-radius: 12px;
+    background-color: #ffffff;
+    height: 45px;
+    width: 85px;
+    padding: 3px 16px;
+    font-size: 15px;
+    border: 1px solid #ffffff;
+}
+.post-btn:hover {
+    background-color: #a9a9a9;
+    border: 1px solid #a9a9a9;
+    cursor: pointer;
 }
 </style>
