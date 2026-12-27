@@ -32,9 +32,21 @@ public class BookController : ControllerBase
     }
 
     [HttpPost("/api/storeBook")]
-    public async Task<IActionResult> StoreBook()
+    public async Task<IActionResult> StoreBook(StoreBookDto dto) 
     {
-        
+        var book = new Book
+        {
+            Title = dto.Title,
+            Author = dto.Author,
+            Genre = dto.Genre,
+            TotalPages = dto.TotalPages
+        };
+
+        _db.Books.Add(book);
+        await _db.SaveChangesAsync();
+
+        return Ok(new {message = "Book posted", book});
+
     }
 
 }
