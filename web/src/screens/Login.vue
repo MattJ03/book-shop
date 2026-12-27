@@ -98,6 +98,7 @@ const moveToRegister = async () => {
     width: 40%;
     color: #ffffff;
     border-radius: 10px;
+    padding-bottom: 24px;
 }
 .login-header {
     margin-left: auto;

@@ -34,6 +34,7 @@
             </div>
         </div>
         <div class="buttons-wrapper">
+            <button class="move-to-login" @click="moveToLogin">Move to login</button>
             <button class="register-btn">Register</button>
         </div>
 
@@ -96,6 +97,19 @@ const registerUser = async () => {
         });
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to register user';
+    } finally {
+        loading.value = false;
+    }
+}
+
+const moveToLogin = async () => {
+    loading.value = true;
+    try {
+        await router.push({
+            name: 'login',
+        });
+    } catch(err) {
+        error.value = err.response?.data?.message || 'failed to move to login';
     } finally {
         loading.value = false;
     }
@@ -179,6 +193,7 @@ const registerUser = async () => {
     width: 100%;
     margin-top: 40px;
     padding-right: 18px;
+    gap: 12px;
 }
 .register-btn {
     background-color: #ffffff;
@@ -195,5 +210,17 @@ const registerUser = async () => {
 }
 .error.text {
     color: #ff0000;
+}
+.move-to-login {
+    border-radius: 10px;
+    background-color: #0000FF;
+    color: #ffffff;
+    font-size: 15px;
+    padding: 8px 12px;
+    border: 1px solid #0000FF;
+}
+.move-to-login:hover {
+    background-color: #000080;
+    cursor: pointer;
 }
 </style>
