@@ -13,6 +13,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Org.BouncyCastle.Bcpg;
 
 
 namespace BookShop.Api.Controllers; 
@@ -76,16 +77,17 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
             return Unauthorized(new {message = "invalid credentials"});
         }
 
-        var token = GenerateJwtToken(dto.Email);
+        var token = GenerateJwtToken(dto.Email, user.Id);
         return Ok(new {AccessToken = new JwtSecurityTokenHandler().WriteToken(token), user = new { user.Id, user.Name, user.Age, user.Email}});
     } 
 
 
-    private JwtSecurityToken GenerateJwtToken(String userName)
+    private JwtSecurityToken GenerateJwtToken(String userName, int userId)
     {
         var claims = new List<Claim> {
 
         new Claim(ClaimTypes.Name, userName),
+        new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
         
         };
 
