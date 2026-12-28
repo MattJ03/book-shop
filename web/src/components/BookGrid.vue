@@ -10,7 +10,14 @@
             <span class="author-heading"> {{  props.book?.author }}</span>
             </div>
             <div class="more-info-row">
-
+                <div class="more-info-field">
+                    <span class="author-heading">Genre: </span>
+                    <span class="author-heading"> {{ props.book.genre }}</span>
+                </div>
+                <div class="more-info-field">
+                    <span class="author-heading">Pages:</span>
+                    <span class="author-heading"> {{  props.book.totalPages }}</span>
+                </div>
             </div>
     </div>
     </div>
@@ -71,5 +78,18 @@ const props = defineProps({
 }
 .more-info-row {
     padding-left: 12px;
+    justify-content: center;
+}
+.more-info-field {
+    display: flex;
+    flex-direction: column;
+    width: 80px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: no-wrap;
+    gap: 3px;
+    padding: 4px 4px;
+    border-radius: 8px;
+    background-color: #ffffffff;
 }
 </style>
