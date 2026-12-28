@@ -28,6 +28,7 @@ export const useBookStore = defineStore('books', () => {
         try {
             const res = await api.post('storeBook', payload);
             book.value = res.data.book;
+            console.log('book value ' + res);
         } catch(err) {
             error.value = err.response?.data?.message || 'failed to store value';
         } finally {

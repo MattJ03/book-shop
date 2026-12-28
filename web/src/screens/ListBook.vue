@@ -34,6 +34,7 @@ import { ref, reactive, computed } from 'vue';
 import NavBar from '../components/NavBar.vue';
 import book from '../assets/book.png';
 import { useBookStore } from '../stores/BookStore.js';
+import router from '../router/index';
 
 const loading = ref(false);
 const error = ref(null);
@@ -49,6 +50,9 @@ async function sendBookListing(form) {
     loading.value = true;
     try {
         await bookStore.postBook(form);
+       await router.push({
+        name: 'home',
+       });
     } catch(err) {
         error.value = err.response?.data?.message || 'failed to post book';
     } finally {
