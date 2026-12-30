@@ -61,5 +61,29 @@ public class BookController : ControllerBase
 
     }
 
+    [HttpDelete("/api/deleteBook/{id:int}")]
+    public async Task<IActionResult> deleteBook(int id)
+    {
+        var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if(!int.TryParse(userIdValue, out var currentUserId))
+        {
+            return Unauthorized(new {message = "unauthorised user"});
+        }
+
+        var selectedBook = await _db.Books.FindAsync(id);
+        if(selectedBook is null)
+        {
+            return NotFound(new {message = "book not found"});
+        }
+        if(currentUserId != selectedBook.UserId)
+        {
+            return Unauthorized(new {message = "you cannot delete this book"});
+        }
+
+        _db.Books.Remove(selectedBook);
+
+        return Ok(new {message = "book deleted successfully"});
+    }
+
 }
    
