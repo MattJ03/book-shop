@@ -81,6 +81,17 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
         return Ok(new {AccessToken = new JwtSecurityTokenHandler().WriteToken(token), user = new { user.Id, user.Name, user.Age, user.Email}});
     } 
 
+    [HttpGet("api/me")]
+    public async Task<IActionResult> me()
+    {
+        var currentUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if(!int.TryParse(currentUser, out var userId)) {
+            return Unauthorized(new {message = "not logged in"});
+        }
+
+
+    }
+
 
     private JwtSecurityToken GenerateJwtToken(String userName, int userId)
     {
