@@ -81,6 +81,7 @@ public class BookController : ControllerBase
         }
 
         _db.Books.Remove(selectedBook);
+        await _db.SaveChangesAsync();
 
         return Ok(new {message = "book deleted successfully"});
     }
