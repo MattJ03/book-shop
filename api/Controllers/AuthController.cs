@@ -82,13 +82,21 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
     } 
 
     [HttpGet("api/me")]
-    public async Task<IActionResult> me()
+    public async Task<IActionResult> me(MeDTO dto)
     {
         var currentUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if(!int.TryParse(currentUser, out var userId)) {
             return Unauthorized(new {message = "not logged in"});
         }
 
+        var user = new
+        {
+            Id = dto.Id,
+            Name = dto.Name,
+            Email = dto.Email,
+        };
+
+        return Ok(new {message = "current user details", user});
 
     }
 
