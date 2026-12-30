@@ -36,6 +36,18 @@ export const useBookStore = defineStore('books', () => {
         }
     }
 
+    async function deleteBook(id) {
+        loading.value = true;
+        try {
+            const res = await api.delete(`deleteBook/${id}`);
+            return;
+        } catch(err) {
+            error.value = err.response?.data?.message || 'failed todelete book';
+        } finally {
+            loading.value = false;
+        }
+    }
+
     return {
         loading,
         error,
@@ -43,5 +55,6 @@ export const useBookStore = defineStore('books', () => {
         book,
         getAllBooks,
         postBook,
+        deleteBook,
     };
 });
