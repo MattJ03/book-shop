@@ -47,6 +47,17 @@ export const useAuthStore = defineStore('users', () =>  {
             loading.value = false;
         }
     }
+
+    async function logout() {
+        loading.value = true;
+        try {
+            localStorage.removeItem('token');
+        } catch(err) {
+            error.value = err;
+        } finally {
+            loading.value = false;
+        }
+    }
   
     return {
     loading,
@@ -56,6 +67,7 @@ export const useAuthStore = defineStore('users', () =>  {
     registerUser,
     loginUser,
     me,
+    logout,
     };
   
 });

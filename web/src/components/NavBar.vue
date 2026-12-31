@@ -2,17 +2,20 @@
     <nav class="nav-bar">
         <div class="buttons-wrapper">
             <button class="post-book" @click="moveToListBook">List book</button>
+            <button class="auth-button" v-if="authStore.loggedIn">Logout</button>
         </div>
     </nav>
 
 </template>
 <script setup>
-import { ref, reactive, computed } from 'vue';
+import { ref, reactive, computed, onMounted } from 'vue';
 import router from '../router/index';
+import { useAuthStore } from '../stores/AuthStore';
+
 
 const loading = ref(false);
 const error = ref(null);
-
+const authStore = useAuthStore();
 const moveToListBook = async () => {
     loading.value = true;
     try {
@@ -25,6 +28,10 @@ const moveToListBook = async () => {
     loading.value = false;
   }
 }
+
+onMounted(async () => {
+    await authStore.me();
+})
 </script>
 <style scoped>
 .nav-bar {
@@ -41,6 +48,7 @@ const moveToListBook = async () => {
 .buttons-wrapper {
     display: flex;
     align-items: center;
+    gap: 12px;
     padding-right: 18px;
 }
 .post-book {
@@ -55,5 +63,14 @@ const moveToListBook = async () => {
 .post-book:hover {
     background-color: #0000dd;
     cursor: pointer;
+}
+.auth-button {
+    height: 50px;
+    border-radius: 22px;
+    border: none;
+    background-color: #ffffff;
+    padding: 3px 12px;
+    font-size: 14px;
+    color: #0000ff;
 }
 </style>

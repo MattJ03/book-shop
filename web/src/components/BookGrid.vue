@@ -34,10 +34,6 @@ const props = defineProps({
     },
 });
 
-
-onMounted(async () => {
-    await authStore.me();
-});
 </script>
 <style scoped>
 .container {
