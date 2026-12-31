@@ -64,7 +64,7 @@ public class BookController : ControllerBase
     }
 
     [HttpDelete("/api/deleteBook/{id:int}")]
-    public async Task<IActionResult> deleteBook(int id)
+    public async Task<IActionResult> DeleteBook(int id)
     {
         var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if(!int.TryParse(userIdValue, out var currentUserId))

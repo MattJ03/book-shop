@@ -5,7 +5,11 @@
             <span class="total-books-text">Total books:  {{ bookStore.ownListings?.length }}</span>
         </div>
         <div class="listings-row">
-
+            <OwnListing
+            v-for="book in bookStore.ownListings"
+            :book="book"
+            key="book.id"
+            ></OwnListing>
         </div>
 
     </div>
@@ -14,6 +18,7 @@
 import { ref, reactive, computed, onMounted } from 'vue';
 import { useBookStore } from '../stores/BookStore';
 import NavBar from '../components/NavBar.vue';
+import OwnListing from '../components/OwnListing.vue';
 const loading = ref(false);
 const error = ref(null);
 const bookStore = useBookStore();
@@ -48,11 +53,12 @@ onMounted(async () => {
     color: #ffffffff;
 }
 .listings-row {
-    display: grid;
-    flex-direction: row;
-    grid-template-columns: repeat(270px 1fr);
-    margin-top: 120px;
-    width: 100%;
+     display: grid;
+    margin-top: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    align-items: start;
     gap: 20px;
+    padding: 0 16px;
+    width: 98%;
 }
 </style>
