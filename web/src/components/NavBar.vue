@@ -1,5 +1,8 @@
 <template>
     <nav class="nav-bar">
+        <div class="main-headings">
+            <span class="headings-text">My Listings</span>
+        </div>
         <div class="buttons-wrapper">
             <button class="post-book" @click="moveToListBook">List book</button>
             <button class="auth-button" v-if="authStore.loggedIn" @click="logoutUser">Logout</button>
@@ -12,11 +15,12 @@
 import { ref, reactive, computed, onMounted } from 'vue';
 import router from '../router/index';
 import { useAuthStore } from '../stores/AuthStore';
-
+import { useBookStore } from '../stores/BookStore';
 
 const loading = ref(false);
 const error = ref(null);
 const authStore = useAuthStore();
+const bookStore = useBookStore();
 const moveToListBook = async () => {
     loading.value = true;
     try {
@@ -59,6 +63,7 @@ const moveToLogin = async () => {
 
 onMounted(async () => {
     await authStore.me();
+    await bookStore.myListings();
 })
 </script>
 <style scoped>
@@ -100,5 +105,19 @@ onMounted(async () => {
     padding: 3px 12px;
     font-size: 14px;
     color: #0000ff;
+}
+.main-headings {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+.headings-text {
+    color: #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+.headings-text:hover {
+    color: #a9a9a9;
+    cursor: pointer;
 }
 </style>
