@@ -86,5 +86,26 @@ public class BookController : ControllerBase
         return Ok(new {message = "book deleted successfully"});
     }
 
+    [HttpGet("/api/myListings")]
+    public async Task<IActionResult> MyListings()
+    {
+        var currentUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if(!int.TryParse(currentUser, out var userId))
+        {
+            return Unauthorized(new {message = "unauthroised user"});
+        }
+
+        var allBooks = await _db.Books.Where(b => b.UserId == userId)
+                                     .Select(b => new {b.Id, b.Title, b.Author, b.Genre, b.TotalPages})
+                                    .ToListAsync();
+
+                if(allBooks is null)
+        {
+            return NotFound(new {message = "no books posted"});
+        }
+
+        return Ok(new {message = "books returned", allBooks});
+    }
+
 }
    
