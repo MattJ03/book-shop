@@ -14,6 +14,7 @@ using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Org.BouncyCastle.Bcpg;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace BookShop.Api.Controllers; 
@@ -81,20 +82,22 @@ public async Task <IActionResult> Register(RegisterUserDto dto)
         return Ok(new {AccessToken = new JwtSecurityTokenHandler().WriteToken(token), user = new { user.Id, user.Name, user.Age, user.Email}});
     } 
 
-    [HttpGet("api/me")]
-    public async Task<IActionResult> me(MeDTO dto)
+    [Authorize]
+    [HttpGet("/api/me")]
+    public async Task<IActionResult> Me()
     {
         var currentUser = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if(!int.TryParse(currentUser, out var userId)) {
             return Unauthorized(new {message = "not logged in"});
         }
 
-        var user = new
+       var user = await _db.Users.Where(u => u.Id == userId)
+                                 .Select(u => new {u.Id, u.Name, u.Email, u.Age})
+                                  .FirstOrDefaultAsync();
+                                  if(user is null)
         {
-            Id = dto.Id,
-            Name = dto.Name,
-            Email = dto.Email,
-        };
+            return NotFound(new {message = "user not found"});
+        }
 
         return Ok(new {message = "current user details", user});
 
