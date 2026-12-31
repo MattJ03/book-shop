@@ -34,6 +34,18 @@ export const useAuthStore = defineStore('users', () =>  {
             loading.value = false;
         }
     }
+
+    async function me() {
+        loading.value = true;
+        try {
+            const res = await api.get('me');
+            user.value = res.data.user;
+        } catch(err) {
+            error.value = err.ressponse?.data?.message || 'failed to get current users info';
+        } finally {
+            loading.value = false;
+        }
+    }
   
     return {
     loading,
@@ -41,6 +53,7 @@ export const useAuthStore = defineStore('users', () =>  {
     user,
     registerUser,
     loginUser,
+    me,
     };
   
 });
