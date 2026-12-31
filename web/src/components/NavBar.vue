@@ -61,6 +61,19 @@ const moveToLogin = async () => {
     }
 }
 
+const moveToMyListings = async () => {
+    loading.value = true;
+    try {
+        await router.push({
+            name: 'my listings',
+        });
+    } catch(err) {
+        error.value = err;
+    } finally {
+        loading.value = false;
+    }
+}
+
 onMounted(async () => {
     await authStore.me();
     await bookStore.myListings();
