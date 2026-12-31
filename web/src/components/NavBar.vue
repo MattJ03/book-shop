@@ -1,7 +1,7 @@
 <template>
     <nav class="nav-bar">
         <div class="main-headings">
-            <span class="headings-text">My Listings</span>
+            <span class="headings-text" @click="moveToMyListings">My Listings</span>
         </div>
         <div class="buttons-wrapper">
             <button class="post-book" @click="moveToListBook">List book</button>
@@ -76,8 +76,8 @@ const moveToMyListings = async () => {
 
 onMounted(async () => {
     await authStore.me();
-    await bookStore.myListings();
-})
+ 
+});
 </script>
 <style scoped>
 .nav-bar {
