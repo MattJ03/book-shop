@@ -95,16 +95,16 @@ public class BookController : ControllerBase
             return Unauthorized(new {message = "unauthroised user"});
         }
 
-        var allBooks = await _db.Books.Where(b => b.UserId == userId)
+        var books = await _db.Books.Where(b => b.UserId == userId)
                                      .Select(b => new {b.Id, b.Title, b.Author, b.Genre, b.TotalPages})
                                     .ToListAsync();
 
-                if(allBooks is null)
+                if(books is null)
         {
             return NotFound(new {message = "no books posted"});
         }
 
-        return Ok(new {message = "books returned", allBooks});
+        return Ok(new {message = "books returned", books});
     }
 
 }

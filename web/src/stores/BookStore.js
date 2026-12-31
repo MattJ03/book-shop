@@ -7,6 +7,7 @@ export const useBookStore = defineStore('books', () => {
     const error = ref(null);
     const books = ref([]);
     const book = ref('');
+    const ownListings = ref([]);
 
 
 
@@ -48,6 +49,18 @@ export const useBookStore = defineStore('books', () => {
         }
     }
 
+    async function myListings() {
+        loading.value = true;
+        try {
+            const res = await api.get('myListings');
+            ownListings.value = res.data.allBooks;
+        } catch(err) {
+            error.value = err.response?.data?.message || 'failed to get my listings';
+        } finally {
+            loading.value = false;
+        }
+    }
+
     return {
         loading,
         error,
@@ -56,5 +69,6 @@ export const useBookStore = defineStore('books', () => {
         getAllBooks,
         postBook,
         deleteBook,
+        myListings,
     };
 });
