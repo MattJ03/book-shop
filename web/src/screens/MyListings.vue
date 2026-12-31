@@ -2,7 +2,7 @@
     <NavBar></NavBar>
     <div class="container">
         <div class="heading-my-listings-wrapper">
-            <span class="total-books-text">Total books:  0</span>
+            <span class="total-books-text">Total books:  {{ bookStore.ownListings?.length }}</span>
         </div>
 
     </div>

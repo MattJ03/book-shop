@@ -53,7 +53,7 @@ export const useBookStore = defineStore('books', () => {
         loading.value = true;
         try {
             const res = await api.get('myListings');
-            ownListings.value = res.data.allBooks;
+            ownListings.value = res.data.books;
         } catch(err) {
             error.value = err.response?.data?.message || 'failed to get my listings';
         } finally {
@@ -66,6 +66,7 @@ export const useBookStore = defineStore('books', () => {
         error,
         books,
         book,
+        ownListings,
         getAllBooks,
         postBook,
         deleteBook,

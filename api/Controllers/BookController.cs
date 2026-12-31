@@ -29,7 +29,9 @@ public class BookController : ControllerBase
             return Ok(new {message = "0 books listed", books});
         }
 
-        return Ok(new { message = "books found", books});
+        var booksCount = books.Count;
+
+        return Ok(new { message = "books found", books, booksCount});
     }
 
 
@@ -98,13 +100,15 @@ public class BookController : ControllerBase
         var books = await _db.Books.Where(b => b.UserId == userId)
                                      .Select(b => new {b.Id, b.Title, b.Author, b.Genre, b.TotalPages})
                                     .ToListAsync();
+                                    
+        var booksCount = books.Count();
 
                 if(books is null)
         {
-            return NotFound(new {message = "no books posted"});
+            return NotFound(new {message = "no books posted", books, booksCount});
         }
 
-        return Ok(new {message = "books returned", books});
+        return Ok(new {message = "books returned", books, booksCount});
     }
 
 }
