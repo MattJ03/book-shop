@@ -2,7 +2,8 @@
     <nav class="nav-bar">
         <div class="buttons-wrapper">
             <button class="post-book" @click="moveToListBook">List book</button>
-            <button class="auth-button" v-if="authStore.loggedIn">Logout</button>
+            <button class="auth-button" v-if="authStore.loggedIn" @click="logoutUser">Logout</button>
+            <button class="auth-button" v-if="!authStore.loggedIn" @click="moveToLogin">Login</button>
         </div>
     </nav>
 
@@ -27,6 +28,33 @@ const moveToListBook = async () => {
   } finally {
     loading.value = false;
   }
+}
+
+const logoutUser = async () => {
+    loading.value = true;
+    try {
+        await authStore.logout();
+        await router.push({
+            name: 'login',
+        });
+    } catch(err) {
+        error.value = err;
+    } finally {
+        loading.value = false;
+    }
+}
+
+const moveToLogin = async () => {
+    loading.value = true;
+    try {
+        await router.push({
+            name: 'login',
+        });
+    } catch(err) {
+        error.value = err;
+    } finally {
+        loading.value = false;
+    }
 }
 
 onMounted(async () => {
