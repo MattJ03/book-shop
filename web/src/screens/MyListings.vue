@@ -4,6 +4,9 @@
         <div class="heading-my-listings-wrapper">
             <span class="total-books-text">Total books:  {{ bookStore.ownListings?.length }}</span>
         </div>
+        <div class="listings-row">
+
+        </div>
 
     </div>
 </template>
@@ -43,5 +46,13 @@ onMounted(async () => {
     margin-right: 12px;
     justify-content: end;
     color: #ffffffff;
+}
+.listings-row {
+    display: grid;
+    flex-direction: row;
+    grid-template-columns: repeat(270px 1fr);
+    margin-top: 120px;
+    width: 100%;
+    gap: 20px;
 }
 </style>
