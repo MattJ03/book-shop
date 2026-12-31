@@ -23,8 +23,10 @@
     </div>
 </template>
 <script setup>
-import { ref, reactive, computed } from 'vue';
+import { ref, reactive, computed, onMounted } from 'vue';
+import { useAuthStore  } from '../stores/AuthStore';
 
+const authStore = useAuthStore();
 const props = defineProps({
     book: {
         type: Object,
@@ -32,6 +34,10 @@ const props = defineProps({
     },
 });
 
+
+onMounted(async () => {
+    await authStore.me();
+});
 </script>
 <style scoped>
 .container {

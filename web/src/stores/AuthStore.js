@@ -7,6 +7,7 @@ export const useAuthStore = defineStore('users', () =>  {
     const error = ref(null);
     const user = ref(null);
     const token = ref(localStorage.getItem('token'));
+    const loggedIn = computed(() => !!token.value);
 
     async function registerUser(payload) {
          loading.value = true;
@@ -51,6 +52,7 @@ export const useAuthStore = defineStore('users', () =>  {
     loading,
     error,
     user,
+    loggedIn,
     registerUser,
     loginUser,
     me,
