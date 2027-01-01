@@ -22,6 +22,9 @@
                 <span class="listing-question">Number of pages</span>
                 <input type="number" class="number-pages-input" v-model="formDetails.totalPages"/>
             </div>
+            <div class="field">
+                <input type="file" class="drag-file-wrapper"/>
+            </div>
         </div>
         <div class="buttons-wrapper">
             <button class="post-btn">Post</button>
@@ -43,6 +46,7 @@ const formDetails = reactive({
     author: '',
     genre: '',
     totalPages: null,
+    selectedFile: null,
 });
 const bookStore = useBookStore();
 
@@ -149,5 +153,20 @@ async function sendBookListing(form) {
     background-color: #a9a9a9;
     border: 1px solid #a9a9a9;
     cursor: pointer;
+}
+.drag-file-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 120px;
+    border: 2px dashed #2d6e53;
+    border-radius: 12px;
+    background-color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+    width: 60%;
+    box-sizing: border-box;
 }
 </style>
