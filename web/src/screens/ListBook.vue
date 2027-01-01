@@ -23,7 +23,7 @@
                 <input type="number" class="number-pages-input" v-model="formDetails.totalPages"/>
             </div>
             <div class="field">
-                <input type="file" class="drag-file-wrapper"/>
+                <input type="file" class="drag-file-wrapper" accept="jpeg/png/jpg/" @change="onFileChange"/>
             </div>
         </div>
         <div class="buttons-wrapper">
@@ -38,22 +38,36 @@ import NavBar from '../components/NavBar.vue';
 import book from '../assets/book.png';
 import { useBookStore } from '../stores/BookStore.js';
 import router from '../router/index';
+import api from '../router/index';
 
 const loading = ref(false);
 const error = ref(null);
+const selectedFile = ref(null);
 const formDetails = reactive({
     title: '',
     author: '',
     genre: '',
     totalPages: null,
-    selectedFile: null,
 });
 const bookStore = useBookStore();
 
-async function sendBookListing(form) {
+function onFileChange(e) {
+    selectedFile.value = e.target.files[0] ?? null;
+}
+
+async function sendBookListing() {
     loading.value = true;
     try {
-        await bookStore.postBook(form);
+        const book = await bookStore.postBook(formDetails);
+        if(selectedFile.value) {
+            try {
+            const formData = new FormData();
+            formData.append('file', selectedFile.value);
+            await api.post(`books/${book.id}/cover`, formData);
+            } catch(err) {
+                error.value = err.response?.data?.message || 'failed to upload cover';
+            } 
+        }
        await router.push({
         name: 'home',
        });
