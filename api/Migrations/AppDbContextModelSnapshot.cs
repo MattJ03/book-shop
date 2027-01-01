@@ -28,6 +28,9 @@ namespace book_shop.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("CoverImage")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Genre")
                         .IsRequired()
                         .HasColumnType("longtext");
