@@ -1,5 +1,8 @@
 <template>
     <div class="container">
+        <div class="img-wrapper">
+          <img :src="coverSrc" class="book-img" />
+        </div>
         <div class="book-info">
             <div class="book-field">
                 <span class="author-heading">Title:</span>
@@ -25,6 +28,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue';
 import { useAuthStore  } from '../stores/AuthStore';
+import bookImg from '../assets/book.png';
 
 const authStore = useAuthStore();
 const props = defineProps({
@@ -34,15 +38,30 @@ const props = defineProps({
     },
 });
 
+const apiUrl = import.meta.env.VITE_API_URL;
+
+const coverSrc = computed(() =>
+  props.book?.coverUrl ? `${apiUrl}${props.book.coverUrl}` : bookImg
+)
 </script>
 <style scoped>
 .container {
     display: flex;
     width: 70%;
     flex-direction: column;
-    height: 300px;
+    height: auto;
     background-color: #8F7258;
     border-radius: 12px;
+}
+.img-wrapper {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.book-img {
+    width: 100%;
+    object-fit: contain;
 }
 .book-info {
     display: flex;
