@@ -38,7 +38,7 @@ import NavBar from '../components/NavBar.vue';
 import book from '../assets/book.png';
 import { useBookStore } from '../stores/BookStore.js';
 import router from '../router/index';
-import api from '../router/index';
+import api from '../axios';
 
 const loading = ref(false);
 const error = ref(null);
