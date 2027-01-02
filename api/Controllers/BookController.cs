@@ -30,13 +30,14 @@ public class BookController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> BooksIndex()
     {
-        var books = await _db.Books.Select(b =>  new {b.Id, b.Title, b.Author, b.Genre, b.TotalPages}).ToListAsync();
+        var books = await _db.Books.Select(b =>  new {b.Id, b.Title, b.Author, b.Genre, b.TotalPages, coverUrl = b.CoverImage == null ? null : "/uploads/" + b.CoverImage}).ToListAsync();
         if(books.Count() <= 0)
         {
             return Ok(new {message = "0 books listed", books});
         }
 
         var booksCount = books.Count;
+
 
         return Ok(new { message = "books found", books, booksCount});
     }
